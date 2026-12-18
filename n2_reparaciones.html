@@ -1,0 +1,282 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N2 REPARACIONES</title><style>
+:root{font-family:Manrope,'Avenir Next',system-ui,sans-serif;color:#f1f3f9;background:#0d0f14}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #a5adff;outline-offset:2px}.shell{display:grid;grid-template-columns:235px 1fr;min-height:100vh}aside{background:#12151d;border-right:1px solid #292d39;padding:26px 16px}.brand{font-size:17px;font-weight:850;letter-spacing:-.5px;margin:0 10px 38px}.brand span{color:#818cf8}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#9ca5b7;padding:13px 14px;text-align:left;border-radius:11px;transition:.25s}.nav button:hover{background:#222634;color:white}.nav button.active{background:#292e49;color:#d4d8ff}.asidefoot{font-size:11px;color:#6f788c;margin:32px 12px}main{padding:38px clamp(18px,5vw,72px);max-width:1350px;width:100%;margin:auto}header{margin-bottom:26px}h1{font-size:clamp(24px,3vw,32px);letter-spacing:-1px;margin:0 0 7px}p{color:#a0a8b9;margin:0}.panel{background:#171a22;border:1px solid #2b3040;border-radius:17px;padding:23px;box-shadow:0 12px 35px #0002}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{margin-bottom:16px}label{display:block;color:#c3cad8;font-size:12px;font-weight:700;margin-bottom:8px}input,select,textarea{width:100%;background:#10131b;color:#f1f3f9;border:1px solid #353b4c;border-radius:10px;padding:12px;min-width:0}textarea{min-height:85px;resize:vertical}input::placeholder{color:#667187}option{background:#171a22}.primary{background:#818cf8;border:0;border-radius:10px;color:#0c1020;padding:12px 18px;font-weight:800;transition:transform .2s,box-shadow .2s}.primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px #818cf844}.secondary{border:1px solid #3a4052;background:#222634;color:#e5e9f5;padding:10px 13px;border-radius:10px}.secondary:hover{background:#2e3447}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.preview{padding:17px;background:#10131b;border:1px solid #343a4c;border-radius:12px;overflow-wrap:anywhere;line-height:1.8;min-height:120px;color:#d7dcf3;font-size:14px}.muted{font-size:12px;color:#8e98aa}.badge{display:inline-block;padding:4px 8px;background:#292e49;color:#bec6ff;border-radius:7px;font-size:11px}.warning{background:#3c2d20;color:#ffd1a1}.item{padding:14px 0;border-bottom:1px solid #2c3140}.item:last-child{border-bottom:0}.item strong{display:block;margin-bottom:4px}.item small{color:#929bae}.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.item-actions button{font-size:12px}.scroll{max-height:65vh;overflow:auto;padding-right:6px}.check{display:flex;align-items:center;gap:10px;margin-bottom:16px}.check input{width:auto}.check label{margin:0}.hidden{display:none!important}.view{animation:enter .32s cubic-bezier(.2,.8,.2,1)}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}.notice{position:fixed;bottom:24px;right:24px;background:#343b61;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 12px 35px #0006;z-index:5;animation:enter .25s}.sectiontitle{font-size:15px;margin:0 0 16px}.counter{font-size:12px;color:#aab2c5;margin-bottom:12px}@media(max-width:900px){.grid{grid-template-columns:1fr}}@media(max-width:620px){.shell{grid-template-columns:1fr}aside{padding:13px;border-right:0;border-bottom:1px solid #292d39}.brand{margin:0 0 12px}.nav{display:flex}.nav button{flex:1;text-align:center;padding:11px 6px;font-size:12px}.asidefoot{display:none}main{padding:22px 15px}.row{grid-template-columns:1fr}.panel{padding:16px}.scroll{max-height:55vh}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body><div class="shell"><aside><div class="brand"><span>◈</span> N2 REPARACIONES</div><nav class="nav"><button class="active" data-page="citas">▤ Citas</button><button data-page="tecnicos">◉ Técnicos</button><button data-page="config">⚙ Configuración</button></nav><div class="asidefoot">WORKSPACE · N2 REPARACIONES</div></aside><main>
+<section class="view" id="page-citas"><header><h1>Generador de citas</h1><p>Prepara citas de reparación y cópialas en segundos.</p></header><div class="grid"><div class="panel"><div class="field"><label for="tipo">Tipo de cita</label><select id="tipo"><option value="normal">Cita normal N2</option><option value="supro">Cita SUPRO</option><option value="noloc">NO LOC - DESPA</option><option value="despa">UI DESPA</option></select></div><div class="row"><div class="field"><label for="fecha">Fecha de cita</label><input type="date" id="fecha"></div><div class="field"><label for="ui">UI</label><input id="ui" placeholder="MARIO, TEXIS..."></div></div><div class="field hidden"><label for="centro">Centro interno</label><select id="centro"></select></div><div class="field"><label for="tecnico">Técnico por código o nombre</label><input id="tecnico" list="techlist" placeholder="Ej. 14183"><datalist id="techlist"></datalist></div><div id="techInfo" class="muted" style="margin:-5px 0 16px"></div><div id="dynamic"></div></div><div class="panel"><h2 class="sectiontitle">Vista previa en tiempo real</h2><div id="preview" class="preview" aria-live="polite"></div><div class="toolbar" style="margin-top:18px"><button class="primary" id="copy">Copiar cita ↗</button><button class="secondary" id="clear">Limpiar campos</button></div><p class="muted">Verifica la información antes de pegarla en tu sistema.</p></div></div></section>
+<section class="view hidden" id="page-tecnicos"><header><h1>Directorio de técnicos</h1><p>Busca por código, nombre o centro y consulta el supervisor asignado.</p></header><div class="panel"><div class="row"><div class="field"><label for="search">Buscar técnico</label><input id="search" placeholder="Código, nombre o supervisor..."></div><div class="field"><label for="filter">Filtrar por centro</label><select id="filter"></select></div></div><div class="counter" id="count"></div><div class="scroll" id="results"></div></div></section>
+<section class="view hidden" id="page-config"><header><h1>Configuración</h1><p>Gestiona centros, supervisores y técnicos en este navegador.</p></header><div class="grid"><div class="panel"><h2 class="sectiontitle">Agregar o editar técnico</h2><div class="field"><label for="editcenter">Centro</label><select id="editcenter"></select></div><div class="row"><div class="field"><label for="editcode">Código</label><input id="editcode" placeholder="Ej. 14183"></div><div class="field"><label for="editname">Nombre completo</label><input id="editname" placeholder="Nombre del técnico"></div></div><div class="check"><input type="checkbox" id="eta"><label for="eta">Fuera de ETA</label></div><div class="toolbar"><button class="primary" id="save">Guardar técnico</button><button class="secondary" id="resetedit">Nuevo registro</button></div><p class="muted">Para editar, elige un técnico desde el directorio. El código 802 puede repetirse entre centros.</p></div><div class="panel"><h2 class="sectiontitle">Centros y supervisores</h2><div class="field"><label for="cfgcenter">Centro</label><select id="cfgcenter"></select></div><div class="field"><label for="cfgsup">Supervisor asignado</label><input id="cfgsup"></div><button class="secondary" id="savesup">Guardar supervisor</button><hr style="border:0;border-top:1px solid #2b3040;margin:24px 0"><h2 class="sectiontitle">Respaldo de catálogo</h2><div class="toolbar"><button class="secondary" id="export">Exportar JSON</button><button class="secondary" id="importbtn">Importar JSON</button><input class="hidden" type="file" id="importfile" accept="application/json,.json"></div><p class="muted">Los cambios se guardan en LocalStorage, solo en este navegador. Exporta un respaldo antes de cambiar de equipo o borrar datos.</p></div></div></section>
+</main></div><div id="toast" class="notice hidden" role="status"></div><script>
+const raw=`AMERICA|MARIO ANTONIO JOACHIN RIVERA
+168|MARVIN ALEXANDER CELARIE PARRILLA
+304|HECTOR ENRIQUE AREVALO GAMERO
+2167|JULIO CESAR AYALA ALEGRIA
+2181|DONOBAN FRANCISCO BENAVIDES ASCENCIO
+14261|KELVIN ALEXANDER ACEVEDO GUILLEN
+14417|JOSE JAVIER GRANADOS LARA
+14424|JARED JAFET CIUDAD REAL RAMIREZ
+13909|JOSE ENRIQUE ZELAYA CLAROS
+14361|BRYAM ALDAIR ORTIZ RAMOS
+14470|DAVIS ALEXANDER OSEGUEDA CASTILLO
+14592|RICARDO ANTONIO GUERRER MEJIA
+14594|WALTER ORLANDO RUANO HERNANDEZ
+172|CARLOS ALBERTO MEJIA CRUZ
+
+CAMPESTRE|EDGARD ALEJANDRO VALENCIA RECINOS
+270|FRANCISCO ARMANDO GONZALEZ ORELLANA
+2159|BRYAN XAVIER SANTOS BONILLA
+79|ERICK EDUARDO RIOS BARRAZA
+13817|BRYAN GERARDO RIVERA GUTIERREZ
+14225|JONATHAN MISAEL GARCIA VILLANUEVA
+14343|OSVALDO ALEXIS CONSTANZA GONZALEZ
+13903|EDWIN SAUL BERNAL ARTEAGA
+2107|VICTOR JOEL HENRIQUEZ BARRERA
+13742|GABRIEL ALEJANDRO RIVERA MIRANDA
+56|WELMER JHOEMIR LOVO ALVARADO
+14183|HECTOR JAVIER ARCE GAMEZ
+14090|MAURICIO ALEJANDRO GARCÍA HERNÁNDEZ
+14429|ANGEL ADAN CARRANZA LOPEZ
+14082|DIEGO ALBERTO SIBRIAN ESCAMILLA
+
+CHALATENANGO|RENE ROBERTO BENITEZ GRANADOS
+526|JOSE HERNAN FIGUEROA LEMUS
+14683|CARLOS OSMAR ORELLANA PINEDA
+14227|TOMAS LEONARDO BONILLA GARCIA
+14418|WALBERTO ALEXANDER MORALES SANCHEZ
+14268|JOSUE DAVID RODRIGUEZ GUILLEN
+13955|JAIME ERNESTO FLAMENCO INGLES
+14581|JESUS ADALBERTO JOAQUIN RODRIGUEZ
+348|CARLOS ERNESTO ARRIOLA VALLADARES
+14316|ESAU OVED CASTILLO ALVARADO
+14313|FREDY ELIAS GUILLEN HERNANDEZ
+2132|JOSE DANIEL RAMIREZ HERRERA
+318|HECTOR ARMANDO HUEZO GALDAMEZ
+14084|BYRON JOVANY REYES ALEMAN
+2148|JONATHAN JOSUE HERNANDEZ LOPEZ
+13963|ERICK EDUARDO RIVERA RAMIREZ
+14042|BRAYAN RODRIGO AVELAR LÓPEZ
+13813|ERNESTO ANTONIO BARRERA RIVAS
+14421|MARVIN ADONAY JIMENEZ SANCHEZ
+14580|CRISTOPHER DE JESUS ORTIZ ROMERO
+14688|CECELIO JOSSIEL MORALES VALLE
+
+CUSCATLAN|ERICK MARVIN ZELAYA CHAVEZ
+258|HERMAN RODRIGUEZ
+14139|ALEXANDER ENRIQUE AMAYA
+14588|CARLOS ALBERTO ESCOBAR FLORES
+14691|JUAN RAMON RAMOS MARTINEZ
+14685|EMERSON GEOVANY AGUILAR
+14355|GERSON HUMBERTO GOMEZ GARCIA
+14260|ANGEL JONATHAN HENRIQUEZ BARAHONA
+14589|MANUEL DE JESUS CHICAS AZUCENA
+335|JUAN REYNALDO ROMERO DOÑO
+14354|JAIRO ISRAEL BARRERA FIGUEROA
+220|MERLIN MEJIA ZEPEDA
+307|OSCAR LEONEL BLANCO MARTINEZ
+13959|WILBERT ALEXANDER ROQUE Q.
+2838|ANGEL ALEXANDER GUEVARA
+14266|DAVID ALEJANDRO HERNANDEZ MEJIA
+14686|CARLOS RODOLFO ALAS CRESPIN
+14474|JULIO ANTONIO LOPEZ MARTINEZ
+13950|ALDO HUMBERTO CRUZ CHOTO
+321|MIGUEL SALVADOR AGUILAR AYALA
+
+LA LIBERTAD|ALFREDO ENRIQUE PORTILLO RODRIGUEZ
+13829|CARLOS ELISEO CRUZ MANZANARES
+297|CARLOS ERNESTO HERNANDEZ TORRES
+20|HUGO ORLANDO MARROQUIN
+22|JOSE ABELINO ALFARO LOPEZ
+206|JOSE ENRIQUE RIVERA JIMENEZ
+14044|JUAN ANTONIO VARELA ALVARADO
+2149|RENE ALEXIS MONTERROSA FLORES
+14089|ROY MARTIN MENDEZ AVALO
+13677|VICTOR ERNESTO PEREZ MENDEZ
+2116|JESUS ALEXANDER RECINOS AUCEDA
+13744|NELSON ALEJANDRO ALFARO MOLINA
+13900|JOSE MANUEL VASQUEZ GAITAN
+14475|ERICK ALEXANDER LUNA LINARES
+14481|FRANKLIN VLADIMIR HERNANDEZ HERNANDEZ
+14420|RAFAEL ANTONIO RIVERA GONZALEZ
+14258|DANIEL RICARDO MENDEZ FLORES
+14265|CARLOS VIDAL ORELLANA AMAYA
+14359|PEDRO ERNESTO CHULO ALFARO
+
+MONTEBELLO|LUIS MAURICIO GOMEZ VALENCIA
+303|DAVID ROLANDO ALBERTO QUINTEROS
+493|LUIS ERNESTO BENITEZ HERNANDEZ
+2179|JOSE DANIEL GARCIA ALVARADO
+13814|JOSE RICARDO PALACIOS MENDOZA
+2166|JOSE LEOPOLDO SANTOS VASQUEZ
+13905|JOSUE DAVID GALDAMEZ LEMUS
+351|DANIEL AMILCAR MARTINEZ MEJIA
+77|FRANCISCO ALBERTO MARTINEZ VASQUEZ
+61|HUGO ALBERTO VICENTE RIVERA
+285|JAVIER EDUARDO VILLAVICENCIO VALLADARES
+33|RAUL ANTONIO MOLINA
+601|RAFAEL JOSE PLEITES DIAZ
+14364|JOSE ISAIAS ROJAS RODRIGUEZ
+14363|WILLIAM ENRIQUE ORELLANA ORELLANA
+14217|GUILLERMO EDENILSON MEJIA GONZALEZ
+14182|KELVIN ARISTIDES MONTIEL MARTINEZ
+14221|WARTER ISAAC GARCIA ESTUPINIAN
+14141|WALTER ALEXANDER GIRON MEJIA
+
+VENECIA|ERNESTO ALFONSO ALFARO MARITNEZ
+14041|VLADIMIR ALEXANDER PICHE HERNANDEZ
+224|YEREMY FRANCIS PEÑA VELIS
+211|EDGARDO AGUILAR MOYA
+2151|JULIO CESAR RIVERA CASTRO
+14039|ANGEL GABRIEL CASTANEDA DIAZ
+144|FRANCISCO XAVIER RUANO MOREIRA
+14083|LUIS ANTONIO MENJIVAR ESCOBAR
+14142|SALVADOR DE JESUS PORTILLO FUENTES
+13981|GUILLERMO JOSUE LOPEZ MEJIA
+025|ADAN HERIBERTO LAINEZ SERPAS
+226|JOSE BALTAZAR VASQUEZ MARTINEZ
+276|WILMER MAURICIO MARTINEZ TEJADA
+396|JOSE CARLOS RODRIGUEZ SANCHEZ
+14086|GERARDO ANTONIO BARRERA SIBRIAN
+13907|SAMUEL ALEJANDRO MEDRANO
+14214|MARLON ANTONIO PREZA MARROQUIN
+14322|JEREMY JOSUE MEJIA LOPEZ
+14352|STEINER STANLEY SERVANO MEJIA
+14040|MELVIN ALEXANDER GONZALEZ MEJIA
+
+TREBOL - SANTA ANA|JOSE MAURICIO SUAREZ CORDOVA
+142|Cesar Antonio Perez Lemus
+289|Marco Antonio Ramirez Macal
+506|Jose Roberto Cevallos
+333|Endi Francis Garcia Lemus
+513|Ernesto Alberto Zaldaña
+2155|Carlos Alberto Aquino Alvarenga
+505|Jorge Adalberto Coto Argueta
+2156|Edwin Jose Mendoza Garcia
+2157|Francisco Javier Rivera Lopez
+2187|Bryan Alexander Perez Calderon
+2189|Frank Augusto Martinez Santos
+13987|Ernesto Vladimir Ramirez Ortiz
+14226|Kevin Odilon Umaña Palacios
+14215|Alejandro Enrique Romero Rendon
+14177|Moises Leonidas Raymundo Gonzalez
+13999|Rudy Bryan Estrada Menendez
+14263|Marvin de Jesus Jovel Calderon
+14338|Elmer Bryan Mazariego Melendez
+14341|Juan Carlos Lozano Merlos
+14362|Carlos Armando Flores Ramos
+14468|ROBERTO ENRIQUE GIL FLORES
+14480|BRYAN ENRIQUE DUKE COREA
+14584|ESAU ERNESTO CRUZ RAMOS
+14587|MIGUEL GUSTAVO MONTERROSA ROMERO
+
+IZALCO - SONSONATE|FERNANDO JOSE LINARES HERRERA
+518|Anibal Wilfredo Madrid
+266|Ohel Eleacib Garcia Santiago
+205|Gony Lemus Ancheta
+481|Kerin Eduardo Alvarez
+647|Kevin Alexander Cortez Guerra
+118|Franklin Roberto Canales amaya
+2124|Carlos Geovanny Martinez Vides
+13984|Jimi Oswaldo Torres Nolasco
+14045|William Omar Garcia Ramirez
+14087|Angel Israel Aguilar Escobar
+14144|Oscar Elias Juarez Mendez
+14178|Melvin Alexander Caceres Machuca
+14218|Cesar Antonio Alvarado Mendez
+14329|Wilfredo de Jesus Melendez Hernandez
+14360|Jairo Eliu Romero Sa
+14428|Joshua Anibal Monchez Ruiz
+14469|William Arturo Torres Vega
+14478|Kevin Enrique Brenes Mezquita
+14595|Rodrigo Alexis Amaya Alvarado
+
+SAN MIGUEL 1|JOSE LUIS RODRIGUEZ RIVAS
+14596|KEVIN OSMAR HERNANDEZ ARTOLA
+646|KEVIN RAMON AMAYA REYES
+2137|SANTOS DAVID ORTIZ PEREZ
+14356|HERBERTH DAVID UMANZOR VASQUEZ
+14689|OSCAR DANIEL PINEDA GONZALEZ
+14687|ARIEL FRANCISCO DIAZ LOPEZ
+246|JOSE OTONIEL AREVALO
+132|ELVIN AVISAI MAJANO ORELLANA
+14426|NESTOR IGNACIO PAIZ GARCIA
+13980|MARCOS ELISEO SANCHEZ CANALES
+14579|JOSE RUBICEL VILLATORO CRUZ
+338|FIDEL BONERJE MAJANO
+251|MARIO DE JESUS MAJANO
+610|DENNY ADDIEL CRUZ MARQUINA
+352|OMAR ANTONIO MAJANO
+14357|ELMER ISAAC BONILLA GUTIERREZ
+
+SAN MIGUEL 2|CRISTIAN ANTONIO PERLA HERNANDEZ
+14422|NESTOR ALEXIS LOPEZ JOYA
+14180|DAVID ERNESTO MELENDEZ TORRES
+642|WILLIAM OMAR DIAZ SALMERÓN
+2169|OSCAR JAVIER LEON CONTRERAS
+627|JUAN CARLOS RIVERA
+263|JOSE ISIDRO AMAYA HERNANDEZ
+14327|ULISES ISAAC AMAYA DIAZ
+13983|ELIEZER VLADIMIR JIMENEZ PINEDA
+14590|JEFERSON OSWALDO VELASQUEZ BENITEZ
+180|ERIC ATILIO MARTINEZ ESTEVEZ
+625|HERBERTH SALVADOR MENJIVAR
+14476|CARLOS MARIO SOTO MARTINEZ
+2128|JONATHAN RICARDO ROMERO ALVAREZ
+14471|ANDY EBELY MARTINEZ
+14472|EVER ARNOLDO ESPINOZA
+14692|JOSUE ELISEO RAMIREZ SANTIAGO
+14684|CARLOS EDUARDO JOYA MAGANA
+
+LGB DTH CENTRO|RUBEN ELIAS ALVAREZ BARRERA
+720|EDGAR CABEZAS - FUERA DE ETA
+721|JOSE GUARDADO
+727|ARNE ARAGON
+731|ARMANDO ASENCIO
+740|ROBERTO PAYEZ - FUERA DE ETA
+770|EMILIO GALDAMEZ
+781|CRISTIAN CRUZ - FUERA DE ETA
+786|SAUL ALBERTO RAMIREZ VENTURA
+
+PROINTEL CENTRO|RUBEN ELIAS ALVAREZ BARRERA
+862|JOSE ROLANDO LARA GARCIA
+863|GUSTAVO ALONSO HERNANDEZ FLORES
+864|JASON FERNANDO RIVAS MERINO - FUERA DE ETA
+869|EDUARDO ALEXANDER PATINO MERCADO
+802|ELIAS ALFONSO HERANDEZ ORELLANA
+897|WILBER ANTONIO ARGUETA MEJIA - FUERA DE ETA
+888|WALBERTO ANTONIO INTERIANO REALAGEÑO
+809|MARVIN EDUARDO MORALES
+
+PROINTEL ORIENTE|JIMMY ERICK ZELAYA ALVAREZ
+801|SERGIO ERNESTO MARQUEZ - FUERA DE ETA
+802|ELIAS ALFONSO HERNANDEZ
+803|ROBERTO GUEVARA
+805|JOSE DOLORES HERNANDEZ BENITEZ - FUERA DE ETA
+806|CRISTINO JAVIER NABARRO
+808|JOSE LUIS QUINTANILLA
+810|CRISTIAN ALEXANDER DE LA O ROMERO
+812|HENRY OMAR ALVAREZ PENADO - FUERA DE ETA
+816|WILLIAM ALEXANDER PORTILLO DIAZ
+825|JOSE WILSON MENDOZA CASTILLO`;
+const seed=raw.trim().split(/\n\s*\n/).map(block=>{let [head,...lines]=block.split('\n');let [name,supervisor]=head.split('|');return {name,supervisor,techs:lines.map(line=>{let [code,name]=line.split('|');let eta=name.includes(' - FUERA DE ETA');return {code,name:name.replace(' - FUERA DE ETA',''),eta}})}});
+const key='n2_reparaciones_catalog_v1';let data;try{let v=JSON.parse(localStorage.getItem(key));data=Array.isArray(v)&&v.every(x=>x.name&&Array.isArray(x.techs))?v:structuredClone(seed)}catch{data=structuredClone(seed)};
+const $=id=>document.getElementById(id),upper=s=>(s||'').trim().toLocaleUpperCase('es'),flat=()=>data.flatMap(c=>c.techs.map(t=>({...t,center:c.name,supervisor:c.supervisor}))),saveData=()=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{toast('No se pudo guardar en este navegador');return false}};
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
+function options(id,blank){let el=$(id),value=el.value;el.replaceChildren();if(blank!==undefined)el.add(new Option(blank,''));data.forEach(c=>el.add(new Option(c.name,c.name)));if([...el.options].some(o=>o.value===value))el.value=value}
+function allOptions(){options('centro','Todos los centros');options('filter','Todos los centros');options('editcenter');options('cfgcenter');fillTechList();fillSupervisor()}
+function fillTechList(){let c=$('centro').value;let list=$('techlist');list.replaceChildren();flat().filter(t=>!c||t.center===c).forEach(t=>{let o=document.createElement('option');o.value=t.code+' · '+t.name+' · '+t.center;list.append(o)})}
+function selectedTech(){let s=upper($('tecnico').value),c=$('centro').value;if(!s)return null;let matches=flat().filter(t=>t.code===s||upper(t.code+' · '+t.name+' · '+t.center)===s||upper(t.name)===s);return matches.find(t=>t.center===c)||matches.length===1&&matches[0]||null}
+function techCode(){let t=selectedTech();return t?t.code:$('tecnico').value.trim().split(/\s*[· ]\s*/)[0]}
+const fields={normal:[['hora','Hora (ej. 8AM)','8AM'],['cliente','Nombre del cliente',''],['contactos','Contactos de confirmación','']],supro:[['horario','Horario','AM-PM'],['motivo','Motivo','PENDIENTE POR FALTA DE TECNICOS EN LA ZONA'],['supervisor','Supervisor solicitante','']],noloc:[['contactos','Números contactados',''],['agente','Nombre del agente','RODRIGO HERNANDEZ']],despa:[['horario','Horario','AM-PM'],['motivo','Motivo','PENDIENTE POR ESCALAMIENTO,A LA ESPERA DE RESPUESTA POR OPCION 6'],['agente','Nombre del agente','RODRIGO HERNANDEZ']]};
+function renderFields(){let type=$('tipo').value,wrap=$('dynamic');wrap.replaceChildren();fields[type].forEach(([id,label,value])=>{let d=document.createElement('div');d.className='field';let l=document.createElement('label');l.htmlFor='f_'+id;l.textContent=label;let input=document.createElement('input');input.id='f_'+id;input.value=value;input.placeholder=label;input.addEventListener('input',update);d.append(l,input);wrap.append(d)});if(type==='despa'){let d=document.createElement('div');d.className='check';let inp=document.createElement('input');inp.type='checkbox';inp.id='sinui';inp.addEventListener('change',update);let l=document.createElement('label');l.htmlFor='sinui';l.textContent='SIN UI EN DESPA';d.append(inp,l);wrap.append(d)}if(type==='supro')setSupervisor();update()}
+function f(id){return upper($('f_'+id)?.value)}function setSupervisor(){let center=data.find(c=>c.name===$('centro').value);if($('f_supervisor')&&center&&!$('f_supervisor').value)$('f_supervisor').value=center.supervisor}
+function update(){let date=$('fecha').value?$('fecha').value.split('-').reverse().join('-'):'00-00-0000',ui=upper($('ui').value)||'UI',type=$('tipo').value,code=techCode()||'(TEC)',t=selectedTech();$('techInfo').textContent=t?`${t.name} · ${t.center} · SUP. ${t.supervisor}${t.eta?' · FUERA DE ETA':''}`:$('tecnico').value?'Técnico no identificado en el catálogo; se utilizará el código escrito.':'';let s=date+'/'+ui+'/';if(type==='normal')s+=(f('hora')||'HORA')+'/A SOL DE CLIENTE '+(f('cliente')||'(NOMBRE)')+' CONFIRMA EN CONTACTOS '+(f('contactos')||'(NUMEROS)')+',TEC.'+code;if(type==='supro')s+=(f('horario')||'AM-PM')+'/'+(f('motivo')||'(MOTIVO)')+',A SOL DE SUP.'+(f('supervisor')||'(SUPERVISOR)');if(type==='noloc')s+='NOLOC/CLIENTE NO LOC SE LLAMO EN CONTACTOS ('+(f('contactos')||'NUMEROS')+') TEC.'+code+' ACX'+(f('agente')||'(AGENTE)');if(type==='despa')s+=(f('horario')||'AM-PM')+'/'+(f('motivo')||'(MOTIVO)')+',TEC.'+code+' ACX'+(f('agente')||'(AGENTE)')+($('sinui')?.checked?' SIN UI EN DESPA':'');$('preview').textContent=s}
+function renderTechs(){let q=upper($('search').value),c=$('filter').value,arr=flat().filter(t=>(!c||t.center===c)&&upper([t.code,t.name,t.center,t.supervisor].join(' ')).includes(q));$('count').textContent=`${arr.length} técnicos · ${data.length} centros`;let box=$('results');box.replaceChildren();arr.forEach(t=>{let d=document.createElement('div');d.className='item';let strong=document.createElement('strong');strong.textContent=t.code+' · '+t.name;let small=document.createElement('small');small.textContent=t.center+' · SUP. '+t.supervisor;d.append(strong,small);if(t.eta){let b=document.createElement('span');b.className='badge warning';b.textContent='FUERA DE ETA';b.style.marginLeft='10px';d.append(b)}let actions=document.createElement('div');actions.className='item-actions';let use=document.createElement('button');use.className='secondary';use.textContent='Usar en cita';use.addEventListener('click',()=>{$('centro').value=t.center;fillTechList();$('tecnico').value=t.code+' · '+t.name+' · '+t.center;switchPage('citas');update()});let edit=document.createElement('button');edit.className='secondary';edit.textContent='Editar';edit.addEventListener('click',()=>{editing={center:t.center,code:t.code};$('editcenter').value=t.center;$('editcode').value=t.code;$('editname').value=t.name;$('eta').checked=t.eta;switchPage('config')});actions.append(use,edit);d.append(actions);box.append(d)});if(!arr.length)box.textContent='No se encontraron técnicos.'}
+let editing=null;function resetEdit(){editing=null;$('editcode').value='';$('editname').value='';$('eta').checked=false}
+function fillSupervisor(){let c=data.find(x=>x.name===$('cfgcenter').value);$('cfgsup').value=c?.supervisor||''}
+function switchPage(page){document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('hidden',s.id!=='page-'+page));if(page==='tecnicos')renderTechs()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));$('tipo').addEventListener('change',renderFields);$('centro').addEventListener('change',()=>{fillTechList();setSupervisor();update()});['fecha','ui','tecnico'].forEach(id=>$(id).addEventListener('input',update));$('search').addEventListener('input',renderTechs);$('filter').addEventListener('change',renderTechs);$('cfgcenter').addEventListener('change',fillSupervisor);
+$('copy').addEventListener('click',async()=>{let text=$('preview').textContent;try{await navigator.clipboard.writeText(text);toast('Cita copiada correctamente')}catch{let ta=document.createElement('textarea');ta.value=text;document.body.append(ta);ta.select();try{document.execCommand('copy');toast('Cita copiada')}catch{toast('Selecciona y copia el texto de la vista previa')}ta.remove()}});
+$('clear').addEventListener('click',()=>{$('ui').value='';$('tecnico').value='';$('centro').value='';fillTechList();renderFields();toast('Formulario limpio')});$('resetedit').addEventListener('click',resetEdit);
+$('save').addEventListener('click',()=>{let center=$('editcenter').value,code=$('editcode').value.trim(),name=$('editname').value.trim();if(!center||!code||!name){toast('Completa centro, código y nombre');return}let c=data.find(x=>x.name===center);if(c.techs.some(t=>t.code===code&&!(editing?.center===center&&editing.code===code))){toast('Ese código ya existe en el centro');return}if(editing){let old=data.find(x=>x.name===editing.center);old.techs=old.techs.filter(t=>t.code!==editing.code)}c.techs.push({code,name,eta:$('eta').checked});saveData();resetEdit();fillTechList();renderTechs();toast('Técnico guardado')});
+$('savesup').addEventListener('click',()=>{let c=data.find(x=>x.name===$('cfgcenter').value),name=$('cfgsup').value.trim();if(!name){toast('Escribe el nombre del supervisor');return}c.supervisor=name;saveData();renderTechs();toast('Supervisor actualizado')});
+$('export').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='n2_reparaciones_catalogo.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});$('importbtn').addEventListener('click',()=>$('importfile').click());$('importfile').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;try{let v=JSON.parse(await file.text());if(!Array.isArray(v)||!v.length||!v.every(c=>typeof c.name==='string'&&typeof c.supervisor==='string'&&Array.isArray(c.techs)&&c.techs.every(t=>typeof t.code==='string'&&typeof t.name==='string'))){throw Error('Formato no válido')}data=v;saveData();allOptions();renderTechs();update();toast('Catálogo importado')}catch{toast('Archivo JSON no válido')}e.target.value='' });
+$('fecha').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);allOptions();renderFields();renderTechs();
+</script></body></html>
